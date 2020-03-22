@@ -26,12 +26,13 @@ Guild Stash settings may also be configured here. The stash may be set to allow 
 
 ## Guild data
 Guilds are stored in the table `guilds` with primary key of `name`
+#### guilds
 | name | motto | crest | public | owner |
 |------|-------|-------|--------|-------|
 | varchar(255) | varchar(255) | varchar(255) | bool (tinyint) | varchar(255) FK to `users` |
 
 Guild members are stored in the `guild_members` join table
-| guild_members |
+#### guild_members
 | guild | user | leader | invited |
 |-------|------|--------|---------|
 | varchar(255) FK to `guilds` | varchar(255) FK to `users` | bool (tinyint) | bool (tinyint) |
@@ -39,5 +40,15 @@ Guild members are stored in the `guild_members` join table
 ## Guild Stash
 After choosing a Guild to view in the "Guild" tab, they will be presented with multiple "stash tabs".
 
+#### guild_stash_tabs
+| key | guild | name | ordering | 
+|-----|-------|------|----------|
+| varchar(20) PK | varchar(255) FK to `guilds` | varchar(255) | int |
+> Ordering is "weight based" meaning that larger numbers will make the tab "heavier" and will be further to the right
 
-| guild | name | 
+#### guild_stash_items
+Polymorphic join table allowing any item to be stored in the stash, tracks x and y position in the grid.
+
+| key | tab | x | y | type | item_key |
+|-----|-----|---|---|------|----------|
+| varchar(20) PK| varchar(20) FK `guild_stash_tabs` | tinyint | tinyint | ENUM('connection','query') | varchar(20) FK to item |
